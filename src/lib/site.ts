@@ -291,7 +291,7 @@ export const products: {
     slug: "acai-8-1kg",
     concentration: "8%",
     weight: "1,02 kg",
-    photo: "/produtos/acai-8-1kg.jpg",
+    photo: "/produtos/acai-8-1kg-v2.webp",
     alt: { pt: "Embalagem de Açaí Macunaíma 8%, 1,02 kg", en: "Macunaíma Açaí 8% pack, 1.02 kg" },
     text: {
       pt: "Polpa de açaí 8%, indicada para consumo direto ou para a fabricação de outros produtos.",
@@ -302,7 +302,7 @@ export const products: {
     slug: "acai-12-1kg",
     concentration: "12%",
     weight: "1,02 kg",
-    photo: "/produtos/acai-12-1kg.jpg",
+    photo: "/produtos/acai-12-1kg-v2.webp",
     alt: { pt: "Embalagem de Açaí Macunaíma 12%, 1,02 kg", en: "Macunaíma Açaí 12% pack, 1.02 kg" },
     text: {
       pt: "Polpa de açaí 12%, mais encorpada, para bowls, cremes e preparos de food service.",
@@ -313,7 +313,7 @@ export const products: {
     slug: "acai-14-1kg",
     concentration: "14%",
     weight: "1,02 kg",
-    photo: "/produtos/acai-14-1kg.jpg",
+    photo: "/produtos/acai-14-1kg-v2.webp",
     alt: { pt: "Embalagem de Açaí Macunaíma 14%, 1,02 kg", en: "Macunaíma Açaí 14% pack, 1.02 kg" },
     text: {
       pt: "Polpa de açaí 14%, a maior concentração da linha, para quem busca cor, sabor e textura intensos.",
