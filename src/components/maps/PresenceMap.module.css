@@ -22,6 +22,11 @@
 .states path[data-origin="true"] {
   fill: var(--color-acai);
 }
+.marks {
+  fill: var(--color-acai);
+  opacity: 0.38;
+  pointer-events: none;
+}
 .ring {
   fill: none;
   stroke: var(--color-acai);

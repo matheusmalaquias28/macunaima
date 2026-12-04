@@ -29,14 +29,12 @@ function ProductRow({ slides }: { slides: Slide[] }) {
 
 function LineIntro({
   id,
-  eyebrow,
   title,
   text,
   chips,
   cta,
 }: {
   id: string;
-  eyebrow: string;
   title: string;
   text: string;
   chips: React.ReactNode;
@@ -45,10 +43,6 @@ function LineIntro({
   return (
     <div className="gutter grid gap-8 lg:grid-cols-12 lg:items-end">
       <div className="lg:col-span-6">
-        <p className="eyebrow mb-5 flex items-center gap-3 text-acai" data-reveal="up">
-          <span className="h-px w-7 bg-current opacity-70" />
-          {eyebrow}
-        </p>
         <h2 id={id} className="font-display text-[clamp(2.6rem,5.6vw,5.4rem)] font-semibold leading-[0.95] tracking-[-0.035em] text-acai-ink" data-reveal="up">
           {title}
         </h2>
@@ -56,7 +50,7 @@ function LineIntro({
           {text}
         </p>
       </div>
-      <div className="flex flex-col gap-6 lg:col-span-5 lg:col-start-8 lg:items-end" data-reveal="up">
+      <div className="flex min-w-0 flex-col gap-6 lg:col-span-6 lg:col-start-7 lg:items-end" data-reveal="up">
         {chips}
         {cta}
       </div>
@@ -84,7 +78,6 @@ export default function ProductLines({ lang }: { lang: Lang }) {
       <section aria-labelledby="linha-acai-title" className="relative overflow-hidden bg-white py-[clamp(72px,8vw,130px)]">
         <LineIntro
           id="linha-acai-title"
-          eyebrow={en ? "Our products · Açaí pulps" : "Nossos produtos · Polpas de açaí"}
           title={en ? "Açaí line" : "Linha Açaí"}
           text={
             en
@@ -112,10 +105,9 @@ export default function ProductLines({ lang }: { lang: Lang }) {
       </section>
 
       {/* Linha Sorvete */}
-      <section aria-labelledby="linha-sorvete-title" className="relative overflow-hidden bg-creme py-[clamp(72px,8vw,130px)]">
+      <section aria-labelledby="linha-sorvete-title" className="relative overflow-hidden bg-creme pb-[clamp(36px,4vw,64px)] pt-[clamp(72px,8vw,130px)]">
         <LineIntro
           id="linha-sorvete-title"
-          eyebrow={en ? "Our products · Fruit sorbets" : "Nossos produtos · Sorbets de fruta"}
           title={en ? "Sorbet line" : "Linha Sorvete"}
           text={
             en
@@ -123,9 +115,9 @@ export default function ProductLines({ lang }: { lang: Lang }) {
               : `Sorbets de fruta em caixas com potes de ${sorbetLine.packaging.pt}, com alta concentração de polpa.`
           }
           chips={
-            <ul className="flex flex-wrap gap-2 lg:justify-end" aria-label={en ? "Available flavors" : "Sabores disponíveis"}>
+            <ul className="no-scrollbar flex max-w-full gap-2 overflow-x-auto lg:[&>li:first-child]:ms-auto" aria-label={en ? "Available flavors" : "Sabores disponíveis"}>
               {sorbets.map((s) => (
-                <li key={s.slug} className="flex items-center gap-2 rounded-full border border-acai-ink/12 bg-white px-3.5 py-2 text-[0.95rem] font-semibold">
+                <li key={s.slug} className="flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-acai-ink/12 bg-white px-3.5 py-2 text-[0.95rem] font-semibold">
                   <span className="size-3 rounded-full ring-1 ring-black/10" style={{ backgroundColor: s.bg }} aria-hidden="true" />
                   {s.name[lang]}
                 </li>

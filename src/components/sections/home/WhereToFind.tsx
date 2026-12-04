@@ -9,11 +9,8 @@ import { lp, type Lang } from "@/lib/i18n";
 export default function WhereToFind({ lang }: { lang: Lang }) {
   const en = lang === "en";
   return (
-    <section id="onde-nos-encontrar" aria-labelledby="encontrar-title" className="relative scroll-mt-20 bg-creme py-[clamp(72px,8vw,120px)]">
+    <section id="onde-nos-encontrar" aria-labelledby="encontrar-title" className="relative scroll-mt-20 bg-creme pb-[clamp(72px,8vw,120px)] pt-[clamp(28px,3vw,48px)]">
       <div className="gutter text-center">
-        <p className="eyebrow mb-5 text-acai" data-reveal="up">
-          {en ? "Where to find us" : "Onde nos encontrar"}
-        </p>
         <h2 id="encontrar-title" className="font-display text-[clamp(2.4rem,5.4vw,5.2rem)] font-medium leading-[1] tracking-[-0.04em] text-acai-ink" data-reveal="up">
           {en ? (
             <>
@@ -34,7 +31,7 @@ export default function WhereToFind({ lang }: { lang: Lang }) {
         </div>
       </div>
 
-      <div className="mt-[clamp(48px,6vw,88px)]">
+      <div className="mt-2 md:mt-4">
         <div className="gutter mb-2 flex flex-wrap items-end justify-between gap-4">
           <h3 className="font-display text-[clamp(1.5rem,2.4vw,2.2rem)] font-semibold tracking-[-0.02em] text-acai-ink">
             {en ? "B2B sales contacts" : "Contatos comerciais B2B"}

@@ -24,11 +24,15 @@ type Slide = {
   title: T;
   text: T;
   cta: { label: T; href: string };
+  /** Só o primeiro banner leva a logomarca; os demais destacam o título */
+  logo?: boolean;
+  secondary?: { label: T; href: string };
 };
 
 const slides: Slide[] = [
   {
     key: "acai",
+    logo: true,
     line: { pt: "Linha Açaí", en: "Açaí line" },
     title: { pt: "Polpa de açaí 8%, 12% e 14%", en: "Açaí pulp 8%, 12% and 14%" },
     text: {
@@ -47,9 +51,24 @@ const slides: Slide[] = [
     },
     cta: { label: { pt: "Conheça a Linha Sorvete", en: "Explore the Sorbet line" }, href: "/produtos/sorvete" },
   },
+  {
+    key: "b2b",
+    line: { pt: "Para empresas", en: "For businesses" },
+    title: { pt: "Açaí direto da indústria para o seu negócio", en: "Açaí straight from the factory to your business" },
+    text: {
+      pt: "Vendemos somente no atacado, para distribuidores, açaiterias, indústrias e food service. Solicite uma cotação e fale com a equipe comercial.",
+      en: "We sell wholesale only, to distributors, açaí shops, industries and food service. Request a quote and talk to our sales team.",
+    },
+    cta: { label: { pt: "Quero Comprar", en: "Buy wholesale" }, href: "/contato" },
+    secondary: { label: { pt: "Contatos comerciais", en: "Sales contacts" }, href: "/onde-nos-encontrar" },
+  },
 ];
 
 function Background({ k }: { k: string }) {
+  if (k === "b2b") {
+    // Mesma foto do CTA final da home (embalagens no cesto)
+    return <Image src="/empresa/cta-embalagens-acai.webp" alt="" fill sizes="100vw" className="object-cover object-[50%_60%]" />;
+  }
   if (k === "acai") {
     return (
       <Image
@@ -64,16 +83,17 @@ function Background({ k }: { k: string }) {
   }
   // Linha Sorvete: fundo nas cores da linha com os potes ao lado
   return (
-    <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_85%_20%,#c8175d_0%,#6d1650_45%,#22011a_100%)]">
-      <div className="absolute inset-y-0 right-[4%] hidden w-[46%] items-center justify-end gap-4 pt-24 lg:flex">
+    <div className="absolute inset-0 bg-[#6d1650] lg:bg-[radial-gradient(120%_90%_at_85%_20%,#c8175d_0%,#6d1650_45%,#22011a_100%)]">
+      {/* Celular: fundo liso e potes centralizados no alto, o do meio mais alto · Desktop: ao lado do texto */}
+      <div className="absolute inset-x-0 top-[88px] flex items-start justify-center gap-3 lg:inset-x-auto lg:inset-y-0 lg:right-[4%] lg:top-0 lg:w-[46%] lg:items-center lg:justify-end lg:gap-4 lg:pt-24">
         {sorbets.slice(0, 3).map((s, i) => (
           <div
             key={s.slug}
-            className={`relative aspect-[3/4] w-[31%] overflow-hidden rounded-[1.5rem] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.6)] ${
-              i === 1 ? "-translate-y-8" : "translate-y-6"
+            className={`relative aspect-[3/4] w-[min(29vw,17svh)] shrink-0 overflow-hidden rounded-2xl shadow-[0_40px_80px_-30px_rgba(0,0,0,0.6)] lg:w-[31%] lg:shrink lg:rounded-[1.5rem] ${
+              i === 1 ? "lg:-translate-y-8" : "translate-y-6"
             }`}
           >
-            <Image src={s.src} alt="" fill sizes="16vw" className="object-cover" />
+            <Image src={s.src} alt="" fill sizes="(min-width: 1024px) 16vw, 29vw" className="object-cover" />
           </div>
         ))}
       </div>
@@ -104,7 +124,7 @@ export default function HomeHero() {
     <section
       aria-roledescription={en ? "carousel" : "carrossel"}
       aria-label={en ? "Product lines" : "Linhas de produto"}
-      className="relative h-[100svh] max-h-[960px] min-h-[640px] overflow-hidden bg-acai-ink text-white"
+      className="relative h-[100svh] max-h-[960px] min-h-[840px] lg:min-h-[640px] overflow-hidden bg-acai-ink text-white"
       onMouseEnter={() => setHovering(true)}
       onMouseLeave={() => setHovering(false)}
       onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
@@ -124,28 +144,17 @@ export default function HomeHero() {
           }`}
         >
           <Background k={s.key} />
+          {/* Véu escuro para leitura do texto; no banner de sorvete do celular o fundo fica liso, sem degradê */}
+          <div
+            className={`absolute inset-0 bg-[linear-gradient(90deg,rgba(34,1,26,0.78)_0%,rgba(34,1,26,0.45)_45%,rgba(34,1,26,0)_75%),linear-gradient(0deg,rgba(34,1,26,0.7)_0%,rgba(34,1,26,0)_45%)] ${
+              s.key === "sorvete" ? "hidden lg:block" : ""
+            }`}
+          />
         </div>
       ))}
-      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(34,1,26,0.78)_0%,rgba(34,1,26,0.45)_45%,rgba(34,1,26,0)_75%),linear-gradient(0deg,rgba(34,1,26,0.7)_0%,rgba(34,1,26,0)_45%)]" />
 
       <div className="gutter relative flex h-full flex-col justify-end pb-10 pt-28 md:pb-14">
-        {/* Selo de posicionamento */}
-        <p className="mb-7 inline-flex w-fit items-center gap-2.5 rounded-full bg-white px-4 py-2 text-[0.72rem] font-bold uppercase tracking-[0.14em] text-acai shadow-[0_10px_30px_-12px_rgba(0,0,0,0.5)] md:text-[0.8rem]">
-          <span className="size-2 rounded-full bg-folha" aria-hidden="true" />
-          {en ? "Manufacturer" : "Indústria"}
-          <span className="h-3.5 w-px bg-acai/25" aria-hidden="true" />
-          {en ? "Wholesale only (B2B)" : "Venda exclusiva B2B"}
-        </p>
-
-        {/* Logomarca em destaque, acima da frase */}
-        <h1>
-          <Logo className="w-[min(86vw,760px)] text-white drop-shadow-[0_10px_40px_rgba(0,0,0,0.35)]" />
-          <span className="mt-4 block font-display text-[clamp(1.05rem,1.6vw,1.5rem)] font-light tracking-[-0.005em] text-white/85">
-            {en ? "The real açaí from the Amazon." : "O verdadeiro açaí da Amazônia."}
-          </span>
-        </h1>
-
-        <div className="mt-8 grid md:mt-10" aria-live={running ? "off" : "polite"}>
+        <div className="grid" aria-live={running ? "off" : "polite"}>
           {slides.map((s, i) => (
             <div
               key={s.key}
@@ -154,27 +163,57 @@ export default function HomeHero() {
               aria-label={`${i + 1} / ${count}: ${s.line[lang]}`}
               aria-hidden={i !== active}
               inert={i !== active}
-              className={`col-start-1 row-start-1 grid gap-6 transition-[opacity,transform] duration-700 ease-[var(--ease-expo)] lg:grid-cols-12 lg:items-end ${
+              className={`col-start-1 row-start-1 self-end transition-[opacity,transform] duration-700 ease-[var(--ease-expo)] ${
                 i === active ? "translate-y-0 opacity-100 delay-300" : "pointer-events-none translate-y-4 opacity-0"
               }`}
             >
-              <div className="lg:col-span-6">
-                <p className="eyebrow flex items-center gap-3 text-folha">
-                  <span className="h-px w-8 bg-current" />
-                  {s.line[lang]}
-                </p>
-                <p className="mt-3 font-display text-[clamp(1.4rem,2.3vw,2.2rem)] font-semibold leading-[1.08] tracking-[-0.015em]">
-                  {s.title[lang]}
-                </p>
-                <p className="mt-3 max-w-lg text-[1rem] leading-relaxed text-white/80 md:text-[1.05rem]">{s.text[lang]}</p>
-              </div>
-              <div className="flex flex-wrap gap-3 lg:col-span-6 lg:justify-end">
-                <Button href={lp(lang, s.cta.href)} variant="folha">
-                  {s.cta.label[lang]}
-                </Button>
-                <Button href={lp(lang, "/contato")} variant="outline-light">
-                  {en ? "Buy wholesale" : "Quero Comprar"}
-                </Button>
+              {/* Selo de posicionamento */}
+              <p className="mb-7 inline-flex w-fit items-center gap-2.5 rounded-full bg-white px-4 py-2 text-[0.72rem] font-bold uppercase tracking-[0.14em] text-acai shadow-[0_10px_30px_-12px_rgba(0,0,0,0.5)] md:text-[0.8rem]">
+                <span className="size-2 rounded-full bg-folha" aria-hidden="true" />
+                {en ? "Manufacturer" : "Indústria"}
+                <span className="h-3.5 w-px bg-acai/25" aria-hidden="true" />
+                {en ? "Wholesale only (B2B)" : "Venda exclusiva B2B"}
+              </p>
+              {s.logo && (
+                // Logomarca em destaque, acima da frase (só no primeiro banner)
+                <h1 className="mb-8 md:mb-10">
+                  <Logo className="w-[min(86vw,760px)] lg:w-[608px] text-white drop-shadow-[0_10px_40px_rgba(0,0,0,0.35)]" />
+                  <span className="mt-4 block font-display text-[clamp(1.05rem,1.6vw,1.5rem)] font-light tracking-[-0.005em] text-white/85">
+                    {en ? "The real açaí from the Amazon." : "O verdadeiro açaí da Amazônia."}
+                  </span>
+                </h1>
+              )}
+              <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+                <div className={s.logo ? "lg:col-span-6" : "lg:col-span-8"}>
+                  <p className="eyebrow flex items-center gap-3 text-folha">
+                    <span className="h-px w-8 bg-current" />
+                    {s.line[lang]}
+                  </p>
+                  {s.logo ? (
+                    <p className="mt-3 font-display text-[clamp(1.4rem,2.3vw,2.2rem)] font-semibold leading-[1.08] tracking-[-0.015em]">
+                      {s.title[lang]}
+                    </p>
+                  ) : (
+                    <p className="mt-4 max-w-[16ch] font-display text-[clamp(2.4rem,5.6vw,5.4rem)] font-semibold leading-[0.95] tracking-[-0.035em] drop-shadow-[0_10px_40px_rgba(0,0,0,0.3)]">
+                      {s.title[lang]}
+                    </p>
+                  )}
+                  <p className="mt-4 max-w-lg text-[1rem] leading-relaxed text-white/80 md:text-[1.05rem]">{s.text[lang]}</p>
+                </div>
+                <div className={`flex flex-wrap gap-3 lg:justify-end ${s.logo ? "lg:col-span-6" : "lg:col-span-4"}`}>
+                  <Button href={lp(lang, s.cta.href)} variant="folha">
+                    {s.cta.label[lang]}
+                  </Button>
+                  {s.secondary ? (
+                    <Button href={lp(lang, s.secondary.href)} variant="outline-light">
+                      {s.secondary.label[lang]}
+                    </Button>
+                  ) : (
+                    <Button href={lp(lang, "/contato")} variant="outline-light">
+                      {en ? "Buy wholesale" : "Quero Comprar"}
+                    </Button>
+                  )}
+                </div>
               </div>
             </div>
           ))}
@@ -203,7 +242,6 @@ export default function HomeHero() {
                       }}
                     />
                   </span>
-                  <span className="hidden sm:inline">{s.line[lang]}</span>
                 </button>
               </li>
             ))}

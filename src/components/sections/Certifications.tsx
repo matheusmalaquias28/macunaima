@@ -61,10 +61,6 @@ export default function Certifications() {
     >
       <div className="gutter mb-[clamp(28px,3.5vw,52px)] grid items-end gap-5 md:grid-cols-12 md:gap-[clamp(14px,1.6vw,28px)]">
         <div className="md:col-span-6">
-          <p className="eyebrow mb-4 flex items-center gap-3 text-acai" data-reveal="up">
-            <span className="h-px w-7 bg-current opacity-70" />
-            {en ? "Certifications" : "Certificações"}
-          </p>
           <h2 id="cert-title" className="t-title text-acai-ink [&_em]:text-acai" data-split>
             {en ? (
               <>
