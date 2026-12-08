@@ -63,10 +63,10 @@ export function UnitCard({
       className={`flex scroll-mt-28 flex-col rounded-[1.75rem] p-6 md:p-8 ${tone === "white" ? "bg-white ring-1 ring-acai-ink/8" : "bg-creme"} ${className}`}
     >
       <div className="flex items-center justify-between gap-3">
-        <span className="rounded-full bg-acai px-3 py-1 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-white">
+        <span className="whitespace-nowrap rounded-full bg-acai px-3 py-1 text-[0.72rem] font-bold uppercase tracking-[0.08em] text-white">
           {unit.kind[lang]}
         </span>
-        <span className="caption flex items-center gap-2 text-acai-ink/50">
+        <span className="caption flex shrink-0 items-center gap-2 text-acai-ink/50">
           {unit.uf}
           <Flag code="br" label={unit.country[lang]} />
         </span>
@@ -155,13 +155,10 @@ export function ExportCard({
       aria-labelledby="tropical-title"
       className={`flex scroll-mt-28 flex-col rounded-[1.75rem] bg-acai p-6 text-white md:p-8 ${className}`}
     >
-      <div className="flex items-center justify-between gap-3">
-        <span className="rounded-full bg-folha px-3 py-1 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-acai-ink">
+      {/* Badge sozinho na linha para caber sem quebrar; a bandeira vai junto de "Estados Unidos" */}
+      <div className="flex min-h-[25px] items-center">
+        <span className="whitespace-nowrap rounded-full bg-folha px-3 py-1 text-[0.72rem] font-bold uppercase tracking-[0.08em] text-acai-ink">
           {t.kind[lang]}
-        </span>
-        <span className="caption flex items-center gap-2 text-white/70">
-          USA
-          <Flag code="us" label={en ? "United States" : "Estados Unidos"} />
         </span>
       </div>
       <h3
@@ -170,8 +167,9 @@ export function ExportCard({
       >
         {t.name}
       </h3>
-      <p className="mt-2 text-[0.95rem] font-semibold text-folha">
+      <p className="mt-2 flex items-center gap-2 text-[0.95rem] font-semibold text-folha">
         {en ? "United States" : "Estados Unidos"}
+        <Flag code="us" label="" />
       </p>
       <p className="mt-4 text-[0.95rem] leading-relaxed text-white/75">
         {t.text[lang]}

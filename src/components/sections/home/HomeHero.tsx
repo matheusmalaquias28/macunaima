@@ -26,7 +26,6 @@ type Slide = {
   cta: { label: T; href: string };
   /** Só o primeiro banner leva a logomarca; os demais destacam o título */
   logo?: boolean;
-  secondary?: { label: T; href: string };
 };
 
 const slides: Slide[] = [
@@ -39,7 +38,7 @@ const slides: Slide[] = [
       pt: "Produzida no Pará, perto da origem do fruto, para distribuidores, açaiterias, indústrias e food service.",
       en: "Made in Pará, close to where the fruit grows, for distributors, açaí shops, industries and food service.",
     },
-    cta: { label: { pt: "Conheça a Linha Açaí", en: "Explore the Açaí line" }, href: "/produtos/acai" },
+    cta: { label: { pt: "Quero Comprar", en: "Buy wholesale" }, href: "/contato" },
   },
   {
     key: "sorvete",
@@ -49,7 +48,7 @@ const slides: Slide[] = [
       pt: "Frutas selecionadas e alta concentração de polpa. Sem glúten, sem leite, sem corantes e sem aromatizantes.",
       en: "Selected fruits and a high pulp concentration. Gluten-free, dairy-free, no colorings and no flavorings.",
     },
-    cta: { label: { pt: "Conheça a Linha Sorvete", en: "Explore the Sorbet line" }, href: "/produtos/sorvete" },
+    cta: { label: { pt: "Quero Comprar", en: "Buy wholesale" }, href: "/contato" },
   },
   {
     key: "b2b",
@@ -59,8 +58,7 @@ const slides: Slide[] = [
       pt: "Vendemos somente no atacado, para distribuidores, açaiterias, indústrias e food service. Solicite uma cotação e fale com a equipe comercial.",
       en: "We sell wholesale only, to distributors, açaí shops, industries and food service. Request a quote and talk to our sales team.",
     },
-    cta: { label: { pt: "Quero Comprar", en: "Buy wholesale" }, href: "/contato" },
-    secondary: { label: { pt: "Contatos comerciais", en: "Sales contacts" }, href: "/onde-nos-encontrar" },
+    cta: { label: { pt: "Contatos comerciais", en: "Sales contacts" }, href: "/onde-nos-encontrar" },
   },
 ];
 
@@ -184,17 +182,20 @@ export default function HomeHero() {
                 </h1>
               )}
               <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-                <div className={s.logo ? "lg:col-span-6" : "lg:col-span-8"}>
-                  <p className="eyebrow flex items-center gap-3 text-folha">
-                    <span className="h-px w-8 bg-current" />
-                    {s.line[lang]}
-                  </p>
+                {/* Sorvete: os potes ocupam a metade direita no desktop, então o texto para antes deles */}
+                <div
+                  className={
+                    s.logo
+                      ? "lg:col-span-6"
+                      : `lg:col-span-8 ${s.key === "sorvete" ? "lg:max-w-[calc(50vw-var(--gutter)-2.5rem)]" : ""}`
+                  }
+                >
                   {s.logo ? (
-                    <p className="mt-3 font-display text-[clamp(1.4rem,2.3vw,2.2rem)] font-semibold leading-[1.08] tracking-[-0.015em]">
+                    <p className="font-display text-[clamp(1.4rem,2.3vw,2.2rem)] font-semibold leading-[1.08] tracking-[-0.015em]">
                       {s.title[lang]}
                     </p>
                   ) : (
-                    <p className="mt-4 max-w-[16ch] font-display text-[clamp(2.4rem,5.6vw,5.4rem)] font-semibold leading-[0.95] tracking-[-0.035em] drop-shadow-[0_10px_40px_rgba(0,0,0,0.3)]">
+                    <p className="max-w-[16ch] font-display text-[clamp(2.4rem,5.6vw,5.4rem)] font-semibold leading-[0.95] tracking-[-0.035em] drop-shadow-[0_10px_40px_rgba(0,0,0,0.3)]">
                       {s.title[lang]}
                     </p>
                   )}
@@ -204,15 +205,6 @@ export default function HomeHero() {
                   <Button href={lp(lang, s.cta.href)} variant="folha">
                     {s.cta.label[lang]}
                   </Button>
-                  {s.secondary ? (
-                    <Button href={lp(lang, s.secondary.href)} variant="outline-light">
-                      {s.secondary.label[lang]}
-                    </Button>
-                  ) : (
-                    <Button href={lp(lang, "/contato")} variant="outline-light">
-                      {en ? "Buy wholesale" : "Quero Comprar"}
-                    </Button>
-                  )}
                 </div>
               </div>
             </div>

@@ -40,11 +40,11 @@ export default function WhereToFind({ lang }: { lang: Lang }) {
             {en ? "See all contacts" : "Ver todos os contatos"}
           </Button>
         </div>
-        <ScrollRow label={en ? "B2B sales contacts" : "Contatos comerciais B2B"}>
+        <ScrollRow label={en ? "B2B sales contacts" : "Contatos comerciais B2B"} gridOnDesktop>
           {units.map((unit) => (
-            <UnitCard key={unit.slug} unit={unit} lang={lang} className="w-[min(84vw,380px)]" />
+            <UnitCard key={unit.slug} unit={unit} lang={lang} className="w-[min(84vw,380px)] lg:w-auto" />
           ))}
-          <ExportCard lang={lang} className="w-[min(84vw,380px)]" />
+          <ExportCard lang={lang} className="w-[min(84vw,380px)] lg:w-auto" />
         </ScrollRow>
       </div>
     </section>

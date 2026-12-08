@@ -5,7 +5,16 @@ import { Arrow } from "@/components/ui/Button";
 import { useLang } from "@/components/i18n/LangProvider";
 
 /** Carrossel horizontal com rolagem nativa (snap), arraste com o mouse e setas. Cada filho direto é um slide. */
-export default function ScrollRow({ label, children }: { label: string; children: React.ReactNode }) {
+export default function ScrollRow({
+  label,
+  children,
+  gridOnDesktop = false,
+}: {
+  label: string;
+  children: React.ReactNode;
+  /** No desktop (lg+) vira grade centralizada, sem setas nem arraste */
+  gridOnDesktop?: boolean;
+}) {
   const en = useLang() === "en";
   const scroller = useRef<HTMLDivElement>(null);
   const drag = useRef({ down: false, x: 0, left: 0, moved: false });
@@ -41,7 +50,7 @@ export default function ScrollRow({ label, children }: { label: string; children
 
   return (
     <div role="region" aria-roledescription={en ? "carousel" : "carrossel"} aria-label={label}>
-      <div className="gutter mb-5 flex justify-end gap-2">
+      <div className={`gutter mb-5 flex justify-end gap-2 ${gridOnDesktop ? "lg:hidden" : ""}`}>
         <button type="button" className={btn} disabled={edge.start} onClick={() => step(-1)} aria-label={en ? "Previous" : "Anterior"}>
           <Arrow className="size-4 rotate-180" />
         </button>
@@ -53,6 +62,8 @@ export default function ScrollRow({ label, children }: { label: string; children
         ref={scroller}
         onPointerDown={(e) => {
           if (e.pointerType !== "mouse" || e.button !== 0 || !scroller.current) return;
+          // Sem overflow (ex.: grade no desktop) não há o que arrastar
+          if (scroller.current.scrollWidth <= scroller.current.clientWidth) return;
           drag.current = { down: true, x: e.clientX, left: scroller.current.scrollLeft, moved: false };
         }}
         onPointerMove={(e) => {
@@ -87,6 +98,10 @@ export default function ScrollRow({ label, children }: { label: string; children
         data-lenis-prevent-wheel
         className={`no-scrollbar flex gap-5 overflow-x-auto overscroll-x-contain scroll-ps-(--gutter) px-(--gutter) pb-3 *:shrink-0 *:snap-start [&_img]:pointer-events-none ${
           dragging ? "cursor-grabbing select-none" : "cursor-grab snap-x snap-mandatory"
+        } ${
+          gridOnDesktop
+            ? "lg:grid lg:cursor-auto lg:snap-none lg:grid-cols-[repeat(2,minmax(0,380px))] lg:justify-center lg:overflow-visible min-[90rem]:grid-cols-[repeat(4,minmax(0,380px))]"
+            : ""
         }`}
       >
         {children}
